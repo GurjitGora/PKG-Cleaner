@@ -3,6 +3,36 @@
 All notable changes to this project are documented here. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.4.0] - 2026-12-17
+
+### Changed
+- **Minimum Node.js raised from 20 to 22** (`engines.node` is now `>=22`).
+  Node 20 reached end-of-life in April 2026, and the newest `ink` and
+  `tsup` both require Node 22+. The CI matrix is now Node 22 and 24, and
+  the build target is `node22`. Node 20 is no longer tested; a spot check
+  on 20.19.6 still started and quit normally, but it is unsupported, so
+  upgrade Node if you hit problems. Running 0.4.0 on an older Node makes
+  `npm install` print an `EBADENGINE` warning.
+- **`ink` 6.8.0 → 8.0.0** (requires React 19.3+; `react` 19.2.8 → 19.3.1,
+  `@types/react` → 19.3.4). Ink 8 dropped its `ws` dependency, which removes
+  the high-severity `ws` advisory GHSA-37g9-w4hg-h9qr from the dependency
+  tree entirely instead of patching it. `npm audit` reports 0 vulnerabilities.
+- **`tsup` 8 → 9**, `tsx` → 4.23.16, `@types/node` kept on the 22.x line to
+  match the new `engines` floor (not 26.x, which would allow APIs the minimum
+  supported runtime doesn't have).
+- The UI now uses Ink's `useWindowSize()` instead of reading `stdout.rows` and
+  wiring up a resize listener by hand. Ink 8 types `stdout` as a generic
+  stream, so the old code no longer typechecked; the hook replaces about ten
+  lines with one.
+- Removed the `esbuild` `overrides` entry added in 0.2.2. `tsup` 9 and `tsx`
+  now request a patched esbuild (0.28.2) on their own.
+
+### Fixed
+- The startup update banner no longer appears when the newer release requires
+  a newer Node than the one running. It told people to
+  `npm install -g pkg-cleaner` even when that would leave them with a version
+  that doesn't officially support their Node.
+
 ## [0.3.1] - 2026-08-25
 
 ### Changed

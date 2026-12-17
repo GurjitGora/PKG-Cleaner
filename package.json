@@ -1,6 +1,6 @@
 {
   "name": "pkg-cleaner",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Terminal UI to audit and uninstall Homebrew/npm/gem/pip/pipx/SDKMAN packages plus Claude Code, Cursor, and GitHub Copilot skills, agents, plugins, MCP servers, and extensions.",
   "license": "UNLICENSED",
   "repository": {
@@ -30,7 +30,7 @@
     "dist"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "os": [
     "darwin"
@@ -42,17 +42,14 @@
     "prepublishOnly": "npm run typecheck && npm run build"
   },
   "dependencies": {
-    "ink": "^6.8.0",
-    "react": "^19.2.8"
+    "ink": "^8.0.0",
+    "react": "^19.3.1"
   },
   "devDependencies": {
-    "@types/node": "^20.19.43",
-    "@types/react": "^19.2.18",
-    "tsup": "^8.3.5",
-    "tsx": "^4.23.12",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3"
-  },
-  "overrides": {
-    "esbuild": "^0.28.1"
   }
 }

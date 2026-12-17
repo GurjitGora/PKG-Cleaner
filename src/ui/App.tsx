@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactElement } from "react";
-import { Box, Text, useApp, useInput, useStdout } from "ink";
+import { Box, Text, useApp, useInput, useWindowSize } from "ink";
 import { ALL_SOURCES } from "../sources/registry.js";
 import type { GroupName, Item, UninstallResult } from "../lib/types.js";
 import { loadConfig, saveConfig } from "../lib/config.js";
@@ -21,7 +21,7 @@ const SOURCE_LABELS: Record<string, string> = Object.fromEntries(
 
 export function App(): ReactElement {
   const { exit } = useApp();
-  const { stdout } = useStdout();
+  const { rows } = useWindowSize();
 
   const [screen, setScreen] = useState<Screen>("scanning");
   const [items, setItems] = useState<Item[]>([]);
@@ -34,19 +34,10 @@ export function App(): ReactElement {
   const [pendingItems, setPendingItems] = useState<Item[]>([]);
   const [results, setResults] = useState<UninstallResult[]>([]);
   const [runningName, setRunningName] = useState<string | undefined>();
-  const [rows, setRows] = useState(stdout?.rows ?? 24);
   const [ignoredIds, setIgnoredIds] = useState<Set<string>>(new Set());
   const [showIgnored, setShowIgnored] = useState(false);
   const [configError, setConfigError] = useState<string | undefined>();
   const [updateVersion, setUpdateVersion] = useState<string | undefined>();
-
-  useEffect(() => {
-    const onResize = () => setRows(stdout?.rows ?? 24);
-    stdout?.on("resize", onResize);
-    return () => {
-      stdout?.off("resize", onResize);
-    };
-  }, [stdout]);
 
   useEffect(() => {
     void loadConfig().then((config) => setIgnoredIds(new Set(config.ignore)));
